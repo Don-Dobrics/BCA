@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB 5: Student Registration (JSON & Promises)</title>
+    <style>
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            line-height: 1.4;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: darkblue;
+            text-align: center;
+            margin-top: 0;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: darkblue;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            width: 100%;
+            background: darkblue;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: navy;
+        }
+
+        #displayArea {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+        }
+
+        .student-card {
+            background: #f9f9f9;
+            border-left: 4px solid darkblue;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .student-card p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Registration</h2>
+        
+        <!-- Requirement 1: Accept student details through a registration form -->
+        <form id="studentForm">
+            <label for="studentName">Student Name:</label>
+            <input type="text" id="studentName" placeholder="Enter full name" required>
+
+            <label for="rollNumber">Roll Number:</label>
+            <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+
+            <label for="course">Course:</label>
+            <input type="text" id="course" placeholder="Enter course name" required>
+
+            <button type="submit">Register Student</button>
+        </form>
+
+        <div id="displayArea">
+            <h3>Registered Students</h3>
+            <div id="studentList">
+                <p style="font-size: 14px; color: #666;">No students registered yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Requirement 4: Maintain multiple student registrations in a JSON array
+        let studentArray = [];
+
+        document.getElementById('studentForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            let name = document.getElementById('studentName').value;
+            let roll = document.getElementById('rollNumber').value;
+            let course = document.getElementById('course').value;
+
+            // Requirement 2: Store each student's details as a JavaScript object
+            let studentObject = {
+                name: name,
+                roll: roll,
+                course: course
+            };
+
+            // Add the new object to our array
+            studentArray.push(studentObject);
+
+            // Requirement 3: Convert the object into JSON
+            let jsonString = JSON.stringify(studentArray);
+
+            // Clears the form fields for the next entry
+            this.reset(); 
+
+            // Requirement 6: Use then/catch to process the Promise
+            simulateRetrieval(jsonString)
+                .then(retrievedJSON => {
+                    // Requirement 7: Parse the JSON data and display all registered students
+                    let parsedData = JSON.parse(retrievedJSON);
+                    displayStudents(parsedData);
+                })
+                .catch(error => {
+                    console.error("Error retrieving data:", error);
+                });
+        });
+
+        // Requirement 5: Use a Promise to simulate retrieving the registered students
+        function simulateRetrieval(jsonData) {
+            return new Promise((resolve, reject) => {
+                // setTimeout simulates a network/server delay
+                setTimeout(() => {
+                    if (jsonData) {
+                        resolve(jsonData); 
+                    } else {
+                        reject("No student data found.");
+                    }
+                }, 800); 
+            });
+        }
+
+        // Function to handle the HTML rendering of the parsed data
+        function displayStudents(students) {
+            let listContainer = document.getElementById('studentList');
+            listContainer.innerHTML = ""; // Clear the default "No students" text
+
+            // Loop through the array and create a clean card for each student
+            students.forEach(student => {
+                listContainer.innerHTML += `
+                    <div class="student-card">
+                        <p><strong>Name:</strong> ${student.name}</p>
+                        <p><strong>Roll No:</strong> ${student.roll}</p>
+                        <p><strong>Course:</strong> ${student.course}</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

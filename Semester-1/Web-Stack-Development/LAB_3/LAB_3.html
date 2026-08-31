@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> RaahFlow – Logistics and Supply Chain Solutions </title>
+    <link rel="stylesheet" href="file.css">
+    
+    <style>
+     /*Internal CSS*/
+     #contact-heading{
+        color: darkred;
+        text-decoration: underline;
+      }
+     .section-title{
+        text-transform: uppercase;
+      }
+     * {
+       font-family: Arial, sans-serif;
+      }
+       h1, h2, h3, p, ul, ol {
+         line-height: 1.5;
+      }
+    </style>
+    
+  </head>
+  <body>
+    <hr>
+    <marquee behavior="alternate" direction="left">
+      Welcome to RaahFlow- Logistics and Supply Chain Solutions Limited
+    </marquee>
+    <hr>
+    
+    <!--In-line CSS-->
+    <h1 class="title-box" style="color: darkblue; text-align: center; font-size:52px;">RaahFlow- Logistics and Supply Chain Solutions Limited</h1>
+    
+    <hr>
+    
+    <h2 class="section-title">About Our Company</h2>
+    <p>
+      RaahFlow- Logistics and Supply Chain Solutions Limited is a modern
+      logistics company that provides comprehensive supply chain management
+      services. We help our clients optimize their operations with innovative
+      solutions, reliable technology, and excellent customer support.
+    </p>
+
+    <h2 class="section-title">Our Services</h2>
+    <h3>Delivery Process</h3>
+    <!-- LAB 2: HTML Unordered List-->
+    <ul>
+     <li>Customer Submits a delivery request</li>
+     <li>WareHouse verifies the package</li>
+     <li>Driver and Vehicle is assigned</li>
+     <li>Shipment is delivered</li>
+    </ul>
+    
+    <h3>Key Features</h3>
+    <!-- LAB 2: HTML Ordered List-->
+    <ol>
+     <li>Order Tracking</li>
+     <li>Inventory Management</li>
+     <li>Route Scheduling</li>
+     <li>Billing and invoicing</li>
+    </ol>
+
+    <h2 class="section-title">Visit Our Website</h2>
+    <p>
+      Learn more about us here:
+      <a rel="" href="https://www.example.com" target="_blank"
+        >RaahFlow- Logistics and Supply Chain Solutions Limited</a
+      >
+    </p>
+
+    <h2>Our Team</h2>
+    <img
+      src="Industrial-rnoo5etqtm0npvbokhdwavkah1ukdzajz09bdsuhrk.webp"
+      alt="Team working together in an office"
+      width="400"
+    />
+    
+    <!-- LAB 2: IFrame -->
+    <h2>Our Office Location</h2>
+    <iframe src="https://maps.google.com/maps?q=London&t=&z=13&ie=UTF8&iwloc=&output=embed" width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+    <h2 id="contact-heading">Contact Us</h2>
+    <p>Email: <a href="mailto:info@raahflow.com">info@raahflow.com</a></p>
+    
+    <!-- LAB 2: HTML Form -->
+    <form>
+      <label>Enter First Name: </label>
+      <input type="text" name="first_name" placeholder="Enter your first name" required> 
+      
+      <br><br>
+      
+      <label>Enter Last Name: </label>
+      <input type="text" name="Lname" placeholder="Enter your last name" required>
+      
+      <br><br>
+
+      <label>Email:</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <br><br>
+
+      <label>Phone Number:</label>
+      <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+      <br><br>
+
+      <!-- LAB 2: Drop Down -->
+      <label>Shipment Type:</label>
+      <select name="shipment_type" required>
+        <option value="">-- Select shipment type --</option>
+        <option value="document">Document</option>
+        <option value="parcel">Parcel</option>
+        <option value="fragile">Fragile Item</option>
+        <option value="bulk">Bulk Goods</option>
+      </select>
+      
+      <br><br>
+
+      <!-- LAB 2: Radio Buttons -->
+      <label>Delivery Option: </label>
+      <input type="radio" name="delivery" value="standard" checked> Standard
+      <input type="radio" name="delivery" value="express"> Express
+
+      <br><br>
+
+      <!-- LAB 2: Check Box -->
+      <input type="checkbox" name="terms" required>
+      <label>I agree to the terms and conditions</label>
+
+      <br><br>
+
+      <!-- LAB 2: Submit Button -->
+      <input type="submit" value="Submit">
+    </form>
+  </body>
+</html>
