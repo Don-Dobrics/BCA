@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  background: whitesmoke;
+  color: black;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 40px 16px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.header-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.header-top h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: black;
+  margin: 0;
+}
+
+.tagline {
+  font-size: 14px;
+  color: gray;
+}
+
+.route-mark {
+  height: 4px;
+  margin-top: 8px;
+  background-image: linear-gradient(
+    to right,
+    chocolate 0%,
+    chocolate 50%,
+    transparent 50%
+  );
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  background-position: center;
+  position: relative;
+}
+
+.route-mark::before,
+.route-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.route-mark::before {
+  left: 0;
+  background: black;
+}
+
+.route-mark::after {
+  right: 0;
+  background: chocolate;
+}
+
+.route-mark-header {
+  width: 160px;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid lightgray;
+  margin: 24px 0;
+}
+
+.tab {
+  padding: 8px 16px;
+  font-size: 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: gray;
+  cursor: pointer;
+}
+
+.tab-active {
+  border-bottom-color: black;
+  color: black;
+}
+
+.panel {
+  background: white;
+  border: 1px solid gainsboro;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  color: dimgray;
+  margin-bottom: 4px;
+}
+
+.field-error {
+  display: block;
+  font-size: 13px;
+  color: firebrick;
+  margin-top: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid lightgray;
+  background: white;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: black;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: black;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.row > label {
+  flex: 1;
+}
+
+.row-3 > label {
+  flex: 1;
+}
+
+.route-row {
+  align-items: flex-start;
+}
+
+.route-row .route-mark {
+  width: 60px;
+  margin-top: 34px;
+}
+
+.btn {
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  color: whitesmoke;
+  margin-top: 4px;
+}
+
+.btn-dark {
+  background: black;
+}
+
+.btn-dark:hover {
+  background: darkslategray;
+}
+
+.btn-amber {
+  background: chocolate;
+}
+
+.btn-amber:hover {
+  background: saddlebrown;
+}
+
+.confirmation {
+  font-size: 14px;
+  margin-top: 16px;
+  padding-left: 12px;
+  color: dimgray;
+}
+
+.confirmation-amber {
+  border-left: 2px solid chocolate;
+}
+
+.confirmation-dark {
+  border-left: 2px solid black;
+}
+
+.mono {
+  font-family: "Courier New", monospace;
+}
+
+.hint {
+  font-size: 13px;
+  color: darkgray;
+  margin-top: -12px;
+  margin-bottom: 16px;
+}
+
+.log-title {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.log-subtitle {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 8px;
+}
+
+.log-group {
+  margin-bottom: 24px;
+}
+
+.log-list {
+  border: 1px solid gainsboro;
+}
+
+.log-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid gainsboro;
+}
+
+.log-row:last-child {
+  border-bottom: none;
+}
+
+.muted {
+  color: gray;
+}
