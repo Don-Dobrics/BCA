@@ -30,12 +30,34 @@ scanf("%d", &ch);
         
 switch(ch)
 {
-        case 2: ;break;
+        case 2: temp= -1; // to avoid garbage value
+                while(temp != 0)
+                {
+                printf("\nSelect stored Patient No.(1-5 / 0 to cancel) \n");
+                scanf("%d", &temp);
+
+                if (temp == 0){break;}
+                if (temp < 1 || temp > 5){
+                        printf("-----------------------------------------------------\n");
+                        printf("| Invalid Patient No. Please select between 1 and 5 |\n"); 
+                        printf("-----------------------------------------------------\n");break;
+                }
+                
+                i = temp - 1;
+
+                printf("\n--- Patient %d Details ---\n", i);
+                printf("Patient %d:\n", i);
+                printf("ID: %d\n", id[i]);
+                printf("Name: %s %s\n", fname[i], lname[i]);
+                printf("Age: %d\n", age[i]);
+                printf("Gender: %c\n", gender[i]);
+                printf("Medical Department: %s\n", med_dep[i]);
+                }break;
 
         case 3: printf("Enter No. of patient info to be input (Max 5): ");
                 scanf("%d", &temp);
                 // To Ensure user doesn't exceed array limit
-                if (temp > 5){temp = 5;}; // If user enters 
+                if (temp>5 || temp<1){temp = 5;};
         
                 for(i = 0; i < temp; i++){
                       printf("\n--- Patient %d ---\n", i + 1);
@@ -63,9 +85,8 @@ switch(ch)
                 
         case 11: printf("Exiting program...\n");break;
 
+        default: printf("Invalid option. Please select a valid option from the menu.\n"); break;
+}
+}while(ch != 11);
 
-}
-} while(ch != 11); 
-    
-    return 0;
-}
+return 0;}

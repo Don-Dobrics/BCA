@@ -5,3 +5,7 @@
 *.out
 *.exe
 *.o
+
+# Node.js / React
+node_modules/
+dist/

@@ -45,6 +45,7 @@ int main(){
 	    printf("\n=============================================\n");
 	    printf("   Name: %s\n", n);
 	    printf("   Total Bill: %d\n", price);
+		printf("   Thank-you for Shopping with Mango Mart. Come Again!!");
 	break;
 	}
 	else{

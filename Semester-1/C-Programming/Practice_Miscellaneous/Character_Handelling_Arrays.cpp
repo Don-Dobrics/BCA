@@ -42,8 +42,7 @@ int main() {
     // Type-3: Using printf - WRITE
     printf("\nUsing Scanset %%[^\\n] - WRITE: \n");
     for(num = 0; num < 5; num++) {     
-        printf("%s\n", x[num]);
-    }    
+        printf("%s\n", x[num]); // format specifier %s is used as "%[^\n]" is not valid for print_f fuction
 
     return 0;
 }

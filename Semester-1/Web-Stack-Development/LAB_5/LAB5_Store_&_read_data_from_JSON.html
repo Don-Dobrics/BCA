@@ -1,191 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LAB 5: Student Registration (JSON & Promises)</title>
     <style>
-        
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f6f8;
-            color: #333;
-            line-height: 1.4;
-            padding: 20px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+        line-height: 1.4;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
 
-        .container {
-            background: #fff;
-            padding: 25px 30px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
+      .container {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
 
-        h2 {
-            color: darkblue;
-            text-align: center;
-            margin-top: 0;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
+      h2 {
+        color: darkblue;
+        text-align: center;
+        margin-top: 0;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+      }
 
-        h3 {
-            color: darkblue;
-            margin-bottom: 10px;
-        }
+      h3 {
+        color: darkblue;
+        margin-bottom: 10px;
+      }
 
-        label {
-            font-weight: bold;
-            font-size: 14px;
-            display: block;
-            margin-top: 12px;
-            margin-bottom: 4px;
-        }
+      label {
+        font-weight: bold;
+        font-size: 14px;
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 4px;
+      }
 
-        input[type="text"] {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-family: Arial, sans-serif;
-        }
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: Arial, sans-serif;
+      }
 
-        button {
-            width: 100%;
-            background: darkblue;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 20px;
-        }
+      /* Styling for validation error text elements */
+      .error-message {
+        color: red;
+        font-size: 12px;
+        margin-top: 4px;
+        display: block;
+      }
 
-        button:hover {
-            background: navy;
-        }
+      button {
+        width: 100%;
+        background: darkblue;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 20px;
+      }
 
-        #displayArea {
-            margin-top: 30px;
-            padding-top: 10px;
-            border-top: 1px solid #ccc;
-        }
+      button:hover {
+        background: navy;
+      }
 
-        .student-card {
-            background: #f9f9f9;
-            border-left: 4px solid darkblue;
-            padding: 10px 15px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-            font-size: 14px;
-        }
+      #displayArea {
+        margin-top: 30px;
+        padding-top: 10px;
+        border-top: 1px solid #ccc;
+      }
 
-        .student-card p {
-            margin: 5px 0;
-        }
+      .student-card {
+        background: #f9f9f9;
+        border-left: 4px solid darkblue;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .student-card p {
+        margin: 5px 0;
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <div class="container">
-        <h2>Student Registration</h2>
-        
-        <!-- Requirement 1: Accept student details through a registration form -->
-        <form id="studentForm">
-            <label for="studentName">Student Name:</label>
-            <input type="text" id="studentName" placeholder="Enter full name" required>
+      <h2>Student Registration</h2>
 
-            <label for="rollNumber">Roll Number:</label>
-            <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+      <!-- Requirement 1: Accept student details through a registration form -->
+      <!-- Note: novalidate is added to suppress native browser alerts so our custom JS rules handle validation cleanly -->
+      <form id="studentForm" novalidate>
+        <label for="studentName">Student Name:</label>
+        <input
+          type="text"
+          id="studentName"
+          placeholder="Enter full name"
+          required
+        />
+        <span id="nameError" class="error-message"></span>
 
-            <label for="course">Course:</label>
-            <input type="text" id="course" placeholder="Enter course name" required>
+        <label for="rollNumber">Roll Number:</label>
+        <input
+          type="text"
+          id="rollNumber"
+          placeholder="Enter roll number"
+          required
+        />
+        <span id="rollError" class="error-message"></span>
 
-            <button type="submit">Register Student</button>
-        </form>
+        <label for="course">Course:</label>
+        <input
+          type="text"
+          id="course"
+          placeholder="Enter course name"
+          required
+        />
+        <span id="courseError" class="error-message"></span>
 
-        <div id="displayArea">
-            <h3>Registered Students</h3>
-            <div id="studentList">
-                <p style="font-size: 14px; color: #666;">No students registered yet.</p>
-            </div>
+        <button type="submit">Register Student</button>
+      </form>
+
+      <div id="displayArea">
+        <h3>Registered Students</h3>
+        <div id="studentList">
+          <p style="font-size: 14px; color: #666">
+            No students registered yet.
+          </p>
         </div>
+      </div>
     </div>
 
     <script>
-        // Requirement 4: Maintain multiple student registrations in a JSON array
-        let studentArray = [];
+      // Requirement 4: Maintain multiple student registrations in a JSON array
+      let studentArray = [];
 
-        document.getElementById('studentForm').addEventListener('submit', function(event) {
-            event.preventDefault(); 
+      document
+        .getElementById("studentForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
 
-            let name = document.getElementById('studentName').value;
-            let roll = document.getElementById('rollNumber').value;
-            let course = document.getElementById('course').value;
+          // Clear previous errors before evaluating rules
+          clearErrors();
 
-            // Requirement 2: Store each student's details as a JavaScript object
-            let studentObject = {
-                name: name,
-                roll: roll,
-                course: course
-            };
+          // Fetch input values (trimming whitespace)
+          let name = document.getElementById("studentName").value.trim();
+          let roll = document.getElementById("rollNumber").value.trim();
+          let course = document.getElementById("course").value.trim();
 
-            // Add the new object to our array
-            studentArray.push(studentObject);
+          let isValid = true;
 
-            // Requirement 3: Convert the object into JSON
-            let jsonString = JSON.stringify(studentArray);
+          // Rule 1: Validate Student Name (letters and spaces only, min length 3)
+          const nameRegex = /^[a-zA-Z\s]{3,}$/;
+          if (name === "") {
+            showError("nameError", "Student name cannot be empty.");
+            isValid = false;
+          } else if (!nameRegex.test(name)) {
+            showError(
+              "nameError",
+              "Name must be at least 3 characters and contain only letters.",
+            );
+            isValid = false;
+          }
 
-            // Clears the form fields for the next entry
-            this.reset(); 
+          // Rule 2: Validate Roll Number (alphanumeric, no spaces, e.g., 23CS01)
+          const rollRegex = /^[a-zA-Z0-9]+$/;
+          if (roll === "") {
+            showError("rollError", "Roll number cannot be empty.");
+            isValid = false;
+          } else if (!rollRegex.test(roll)) {
+            showError(
+              "rollError",
+              "Roll number must be alphanumeric with no spaces.",
+            );
+            isValid = false;
+          }
 
-            // Requirement 6: Use then/catch to process the Promise
-            simulateRetrieval(jsonString)
-                .then(retrievedJSON => {
-                    // Requirement 7: Parse the JSON data and display all registered students
-                    let parsedData = JSON.parse(retrievedJSON);
-                    displayStudents(parsedData);
-                })
-                .catch(error => {
-                    console.error("Error retrieving data:", error);
-                });
+          // Rule 3: Validate Course (cannot be empty)
+          if (course === "") {
+            showError("courseError", "Course field cannot be empty.");
+            isValid = false;
+          }
+
+          // Only proceed if all form fields pass validation checks
+          if (!isValid) {
+            return;
+          }
+
+          // Requirement 2: Store each student's details as a JavaScript object
+          let studentObject = {
+            name: name,
+            roll: roll,
+            course: course,
+          };
+
+          // Add the new object to our array
+          studentArray.push(studentObject);
+
+          // Requirement 3: Convert the object into JSON
+          let jsonString = JSON.stringify(studentArray);
+
+          // Clears the form fields for the next entry
+          this.reset();
+
+          // Requirement 6: Use then/catch to process the Promise
+          simulateRetrieval(jsonString)
+            .then((retrievedJSON) => {
+              // Requirement 7: Parse the JSON data and display all registered students
+              let parsedData = JSON.parse(retrievedJSON);
+              displayStudents(parsedData);
+            })
+            .catch((error) => {
+              console.error("Error retrieving data:", error);
+            });
         });
 
-        // Requirement 5: Use a Promise to simulate retrieving the registered students
-        function simulateRetrieval(jsonData) {
-            return new Promise((resolve, reject) => {
-                // setTimeout simulates a network/server delay
-                setTimeout(() => {
-                    if (jsonData) {
-                        resolve(jsonData); 
-                    } else {
-                        reject("No student data found.");
-                    }
-                }, 800); 
-            });
-        }
+      // Helper function to display custom UI error text
+      function showError(elementId, message) {
+        document.getElementById(elementId).textContent = message;
+      }
 
-        // Function to handle the HTML rendering of the parsed data
-        function displayStudents(students) {
-            let listContainer = document.getElementById('studentList');
-            listContainer.innerHTML = ""; // Clear the default "No students" text
+      // Helper function to empty out all visible error texts
+      function clearErrors() {
+        const errorElements = document.querySelectorAll(".error-message");
+        errorElements.forEach((element) => (element.textContent = ""));
+      }
 
-            // Loop through the array and create a clean card for each student
-            students.forEach(student => {
-                listContainer.innerHTML += `
+      // Requirement 5: Use a Promise to simulate retrieving the registered students
+      function simulateRetrieval(jsonData) {
+        return new Promise((resolve, reject) => {
+          // setTimeout simulates a network/server delay
+          setTimeout(() => {
+            if (jsonData) {
+              resolve(jsonData);
+            } else {
+              reject("No student data found.");
+            }
+          }, 800);
+        });
+      }
+
+      // Function to handle the HTML rendering of the parsed data
+      function displayStudents(students) {
+        let listContainer = document.getElementById("studentList");
+        listContainer.innerHTML = ""; // Clear the default "No students" text
+
+        // Loop through the array and create a clean card for each student
+        students.forEach((student) => {
+          listContainer.innerHTML += `
                     <div class="student-card">
                         <p><strong>Name:</strong> ${student.name}</p>
                         <p><strong>Roll No:</strong> ${student.roll}</p>
                         <p><strong>Course:</strong> ${student.course}</p>
                     </div>
                 `;
-            });
-        }
+        });
+      }
     </script>
-</body>
+  </body>
 </html>
