@@ -1,0 +1,34 @@
+[
+  {
+    "id": 201,
+    "consignee": "ARUN LOGISTICS PVT LTD",
+    "destination": "Chennai",
+    "cost": 15500,
+    "shipmentDate": "2024-06-15",
+    "weight": 320.5
+  },
+  {
+    "id": 202,
+    "consignee": "MEENA FREIGHT CARRIERS",
+    "destination": "Hyderabad",
+    "cost": 22800,
+    "shipmentDate": "2023-07-20",
+    "weight": 540.2
+  },
+  {
+    "id": 203,
+    "consignee": "RAJESH TRANSPORT CO",
+    "destination": "Mumbai",
+    "cost": 31200,
+    "shipmentDate": "2022-08-10",
+    "weight": 780.0
+  },
+  {
+    "id": 204,
+    "consignee": "KAVYA SUPPLY CHAIN",
+    "destination": "Chennai",
+    "cost": 18700,
+    "shipmentDate": "2024-01-05",
+    "weight": 410.75
+  }
+]

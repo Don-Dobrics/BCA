@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+  <head>
+    <title>RaahFlow - AngularJS Directives & Filters</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid grey;
+        padding: 8px 12px;
+      }
+      th {
+        background: white;
+      }
+      tr:hover {
+        background: skyblue;
+      }
+      .status-msg {
+        font-weight: bold;
+        color: green;
+        min-height: 20px;
+      }
+      button {
+        padding: 6px 14px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body ng-app="raahflowApp" ng-controller="shipmentCtrl">
+    <h2>RaahFlow &mdash; Shipment Tracker</h2>
+
+    <!-- ng-focus & ng-blur -->
+    <input
+      type="text"
+      placeholder="Search Destination"
+      ng-model="searchDestination"
+      ng-focus="onFocus()"
+      ng-blur="onBlur()"
+    />
+
+    <p class="status-msg">{{ message }}</p>
+
+    <!-- ng-click -->
+    <button ng-click="reset()">Reset Search</button>
+
+    <hr />
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Consignee</th>
+        <th>Destination</th>
+        <th>Cost</th>
+        <th>Shipment Date</th>
+        <th>Weight (kg)</th>
+      </tr>
+
+      <!-- ng-repeat + filter -->
+      <tr
+        ng-repeat="s in shipments | filter:{destination: searchDestination}"
+        ng-mouseenter="hoverIn(s.consignee)"
+        ng-mouseleave="hoverOut()"
+      >
+        <td>{{ s.id | number }}</td>
+        <!-- number filter -->
+        <td>{{ s.consignee | uppercase }}</td>
+        <!-- uppercase filter -->
+        <td>{{ s.destination | lowercase }}</td>
+        <!-- lowercase filter -->
+        <td>{{ s.cost | currency:"₹" }}</td>
+        <!-- currency filter -->
+        <td>{{ s.shipmentDate | date:'dd-MM-yyyy' }}</td>
+        <!-- date filter -->
+        <td>{{ s.weight | number:1 }}</td>
+      </tr>
+    </table>
+
+    <p class="status-msg">{{ hoverMessage }}</p>
+
+    <script>
+      var app = angular.module("raahflowApp", []);
+
+      app.controller("shipmentCtrl", function ($scope, $http) {
+        // Access JSON file
+        $http.get("shipments.json").then(function (response) {
+          $scope.shipments = response.data;
+        });
+
+        // ng-focus
+        $scope.onFocus = function () {
+          $scope.message = "Search field focused";
+        };
+
+        // ng-blur
+        $scope.onBlur = function () {
+          $scope.message = "Search field lost focus";
+        };
+
+        // ng-click
+        $scope.reset = function () {
+          $scope.searchDestination = "";
+          $scope.message = "Search reset";
+        };
+
+        // mouse events
+        $scope.hoverIn = function (name) {
+          $scope.hoverMessage = "Hovering over shipment: " + name;
+        };
+
+        $scope.hoverOut = function () {
+          $scope.hoverMessage = "";
+        };
+      });
+    </script>
+  </body>
+</html>
