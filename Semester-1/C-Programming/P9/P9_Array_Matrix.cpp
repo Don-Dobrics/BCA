@@ -29,7 +29,7 @@ for(i=0;i<2;i++)
 	printf("\n\n");
 }
 
-printf("X+Y array: \n");
+printf("Z = X+Y array: \n");
 for(i=0;i<2;i++)
 {
 	for(j=0;j<2;j++)
@@ -42,5 +42,17 @@ for(i=0;i<2;i++)
 
 
 // 2. Find the Sum of Each Rows and Columns for the Resultant matrix
+printf("Sum of Each Row and Column for the Resultant Matrix:\n");
+for(i=0;i<2;i++)
+{
+	int row_sum=0, col_sum=0;
 
+	for(j=0;j<2;j++)
+	{
+		row_sum += z[i][j];
+		col_sum += z[j][i]; //Flipping the indices to sum columns works only because the matrix is perfectly square (2x2)
+	}
+	printf("Sum of Row %d: %d\n", i+1, row_sum);
+	printf("Sum of Column %d: %d\n", i+1, col_sum);
+}
 return 0;}
