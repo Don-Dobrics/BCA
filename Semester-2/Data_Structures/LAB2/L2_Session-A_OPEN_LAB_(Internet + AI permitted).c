@@ -1,14 +1,14 @@
 //P2_OPEN_LAB
 #include <stdio.h>
 
-struct Student {
+struct StudentRecord {
     int roll_no;
     char name[50];
     float marks;
 };
 
 int main() {
-    struct Student s[100];
+    struct StudentRecord s[100];
     int n, i, roll, found = 0, topper = 0;
 
     printf("Enter number of students: ");
